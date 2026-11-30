@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: http-connection-test-lab
+    runtime: docker
+    plan: starter   # القرص الدائم يتطلب خطة مدفوعة
+    envVars:
+      - key: API_KEY
+        generateValue: true
+      - key: DATA_DIR
+        value: /data
+      - key: TRUST_PROXY
+        value: "1"
+    disk:
+      name: lab-data
+      mountPath: /data
+      sizeGB: 1

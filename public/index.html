@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTTP Connection Test Lab</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span> HTTP Connection Test Lab</div>
+  <div class="live" id="live">متصل</div>
+</header>
+<main>
+  <section class="hero card">
+    <h1>مختبر اختبار اتصالات HTTP</h1>
+    <p>أرسل طلبًا حقيقيًا إلى الـ Backend، وشاهد تسجيله وزمن استجابته وإحصائياته الحية من قاعدة البيانات.</p>
+    <div class="keybox">
+      <label for="key">مفتاح الاختبار السري</label>
+      <input id="key" type="password" autocomplete="off" placeholder="الصق المفتاح هنا (يُحفظ في متصفحك فقط)">
+    </div>
+    <button id="send" class="big">إرسال طلب تجريبي</button>
+    <div id="result" class="result" hidden></div>
+  </section>
+
+  <section class="grid" id="cards">
+    <div class="card stat"><span>إجمالي الطلبات</span><b id="s-total">0</b></div>
+    <div class="card stat ok"><span>الناجحة</span><b id="s-ok">0</b></div>
+    <div class="card stat bad"><span>الفاشلة</span><b id="s-fail">0</b></div>
+    <div class="card stat"><span>اتصالات نشطة الآن</span><b id="s-active">0</b></div>
+    <div class="card stat"><span>أعلى تزامن مسجل</span><b id="s-peak">0</b></div>
+    <div class="card stat"><span>متوسط الاستجابة</span><b id="s-avg">-</b></div>
+    <div class="card stat"><span>أسرع استجابة</span><b id="s-min">-</b></div>
+    <div class="card stat"><span>أبطأ استجابة</span><b id="s-max">-</b></div>
+  </section>
+  <p class="note" id="rejNote"></p>
+
+  <section class="card">
+    <div class="row"><h2>حركة الطلبات (آخر 60 دقيقة)</h2><span class="muted">طلب / دقيقة</span></div>
+    <canvas id="chart" height="220"></canvas>
+  </section>
+
+  <section class="card">
+    <div class="row"><h2>آخر الطلبات المسجلة</h2><button id="unlock" class="ghost">عرض السجل (يتطلب المفتاح)</button></div>
+    <div class="tablewrap"><table id="logs" hidden><thead><tr><th>#</th><th>الوقت</th><th>Request ID</th><th>IP</th><th>الطريقة</th><th>الحالة</th><th>المعالجة</th></tr></thead><tbody></tbody></table></div>
+    <p class="muted" id="logsHint">عناوين IP وتفاصيل الاتصال لا تظهر للعامة. تظهر فقط بعد إدخال المفتاح.</p>
+  </section>
+
+  <section class="card">
+    <h2>الإعدادات والتنظيف</h2>
+    <div class="row wrap">
+      <label>الحد الأقصى للسجلات المحفوظة <input id="maxLogs" type="number" min="100" max="1000000" step="100"></label>
+      <button id="saveMax" class="ghost">حفظ الحد</button>
+      <button id="clear" class="danger">مسح سجلات الاختبار</button>
+    </div>
+    <p class="muted">المسح يحذف السجلات ويصفّر كل الإحصائيات. يتطلب تأكيدًا والمفتاح. تقليم السجلات القديمة عند بلوغ الحد لا يغيّر العدادات الإجمالية.</p>
+  </section>
+
+  <section class="card docs">
+    <h2>استخدام الـ API من أداة خارجية</h2>
+    <p>الـ Endpoint: <code id="ep"></code> — يقبل أي HTTP Method. المفتاح في الهيدر <code>X-API-Key</code> أو <code>Authorization: Bearer</code>.</p>
+    <pre id="curl"></pre>
+    <p>معاملات اختيارية للمحاكاة: <code>?delay=300</code> (تأخير بالمللي ثانية، حد أقصى 5000) و<code>?status=500</code> (حالة استجابة تجريبية لاختبار الفشل).</p>
+    <p>مثال بوت تيليجرام (Python):</p>
+    <pre id="py"></pre>
+  </section>
+</main>
+<footer>الطلبات الصالحة فقط (بمفتاح صحيح على <code>/api/ping</code>) تُحتسب. تحديث الصفحة وملفات CSS/JS لا تُحتسب.</footer>
+<script src="/app.js"></script>
+</body>
+</html>
