@@ -83,3 +83,18 @@ cloudflared tunnel --url http://localhost:3000
 سيظهر رابط `https://....trycloudflare.com`. استخدمه كـ Endpoint: `/api/ping`. الرابط يتغير كل مرة تشغّل فيها الأمر. وفي هذه الحالة شغّل السيرفر بـ `TRUST_PROXY=1` ليُسجَّل الـ IP الحقيقي.
 
 **تنبيه أمني:** أي شخص يعرف الرابط يقدر يرى الصفحة والإحصائيات العامة. استخدم مفتاحًا طويلًا عشوائيًا ولا تشاركه، ولا تفتح المنفذ على الإنترنت مباشرة (استخدم النفق فقط)، وأوقف النفق (Ctrl+C) عند الانتهاء. أثناء اختبار التحميل الكبير راقب البطارية والحرارة.
+
+## أدوات الاختبار (Python، بدون مكتبات)
+على Termux: `pkg install -y python`. ثم، لسيرفرك أنت فقط:
+```bash
+API_KEY="المفتاح" python3 tools/loadtest.py http://localhost:3000 -n 200 -c 20 --delay 100
+```
+يطبع أكواد الحالة وتوزيع الأزمنة (min / avg / p95 / max) وعدد الطلبات في الثانية.
+
+بوت تيليجرام (اختياري): أنشئ بوتًا من @BotFather بأمر `/newbot` وخذ التوكن، ثم:
+```bash
+export BOT_TOKEN="التوكن" LAB_URL="http://localhost:3000" API_KEY="المفتاح"
+python3 tools/telegram_bot.py        # أرسل /id للبوت لتعرف رقمك
+export OWNER_ID="رقمك"; python3 tools/telegram_bot.py   # الأوامر: /ping  /load 100 10
+```
+التوكن يُقرأ من البيئة فقط ولا يُحفظ في الريبو. البوت يتجاهل أي حساب غير `OWNER_ID`.
